@@ -31,12 +31,12 @@
 Summary:	Toolkit for creating NBD servers
 Summary(pl.UTF-8):	Narzędzia do tworzenia serwerów NBD
 Name:		nbdkit
-Version:	1.46.1
-Release:	4
+Version:	1.48.1
+Release:	1
 License:	BSD
 Group:		Applications/System
-Source0:	https://download.libguestfs.org/nbdkit/1.46-stable/%{name}-%{version}.tar.gz
-# Source0-md5:	72bb3079e084abd7aefa51d257b8f3fb
+Source0:	https://download.libguestfs.org/nbdkit/1.48-stable/%{name}-%{version}.tar.gz
+# Source0-md5:	1798eded4387f433d8116dad320a8feb
 URL:		https://libguestfs.org/
 %{?with_vram:BuildRequires:	OpenCL-devel >= 2.0}
 BuildRequires:	autoconf >= 2.50
@@ -380,6 +380,7 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_libdir}/nbdkit/filters/nbdkit-time-limit-filter.so
 %attr(755,root,root) %{_libdir}/nbdkit/filters/nbdkit-tls-fallback-filter.so
 %attr(755,root,root) %{_libdir}/nbdkit/filters/nbdkit-truncate-filter.so
+%attr(755,root,root) %{_libdir}/nbdkit/filters/nbdkit-xor-filter.so
 %attr(755,root,root) %{_libdir}/nbdkit/filters/nbdkit-xz-filter.so
 %dir %{_libdir}/nbdkit/plugins
 %attr(755,root,root) %{_libdir}/nbdkit/plugins/nbdkit-S3-plugin
@@ -510,6 +511,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/nbdkit-release-notes-1.42.1*
 %{_mandir}/man1/nbdkit-release-notes-1.44.1*
 %{_mandir}/man1/nbdkit-release-notes-1.46.1*
+%{_mandir}/man1/nbdkit-release-notes-1.48.1*
 %{_mandir}/man1/nbdkit-retry-filter.1*
 %{_mandir}/man1/nbdkit-retry-request-filter.1*
 %{_mandir}/man1/nbdkit-rotational-filter.1*
@@ -528,6 +530,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/nbdkit-tls-fallback-filter.1*
 %{_mandir}/man1/nbdkit-tmpdisk-plugin.1*
 %{_mandir}/man1/nbdkit-truncate-filter.1*
+%{_mandir}/man1/nbdkit-xor-filter.1*
 %{_mandir}/man1/nbdkit-xz-filter.1*
 %{_mandir}/man1/nbdkit-zero-plugin.1*
 %if %{with rust}
@@ -642,12 +645,14 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/nbdkit-tracing.3*
 %{_mandir}/man3/nbdkit_absolute_path.3*
 %{_mandir}/man3/nbdkit_debug.3*
+%{_mandir}/man3/nbdkit_debug_hexdiff.3*
 %{_mandir}/man3/nbdkit_debug_hexdump.3*
 %{_mandir}/man3/nbdkit_disconnect.3*
 %{_mandir}/man3/nbdkit_error.3*
 %{_mandir}/man3/nbdkit_export_name.3*
 %{_mandir}/man3/nbdkit_is_tls.3*
 %{_mandir}/man3/nbdkit_nanosleep.3*
+%{_mandir}/man3/nbdkit_name.3*
 %{_mandir}/man3/nbdkit_parse_*.3*
 %{_mandir}/man3/nbdkit_peer_*.3*
 %{_mandir}/man3/nbdkit_printf_intern.3*
@@ -658,6 +663,7 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/nbdkit_stdio_safe.3*
 %{_mandir}/man3/nbdkit_strdup_intern.3*
 %{_mandir}/man3/nbdkit_strndup_intern.3*
+%{_mandir}/man3/nbdkit_timestamp.3*
 %{_mandir}/man3/nbdkit_vdebug.3*
 %{_mandir}/man3/nbdkit_verror.3*
 %{_mandir}/man3/nbdkit_vprintf_intern.3*
